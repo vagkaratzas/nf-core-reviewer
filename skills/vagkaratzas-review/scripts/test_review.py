@@ -226,7 +226,9 @@ class CheckTest(unittest.TestCase):
         self.assertTrue(all("gpu" in str(path) for path, _, _ in results["C2"] + results["T7"]))
 
     def test_t8_ignores_urls_in_comments(self):
-        for line, expected in (("// TODO see https://github.com/x", False), ('file("https://x/y.fa")', True)):
+        for line, expected in (("// TODO see https://github.com/x", False), ('file("https://x/y.fa")', True),
+                               ("def base = " + review.TESTDATA_BASE, False),
+                               ("def base = System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://x/'", True)):
             test = GOOD_TEST.replace("        when {\n            params { module_args = '--fast' }",
                                      "        when {\n            " + line + "\n            params { module_args = '--fast' }", 1)
             with tempfile.TemporaryDirectory() as tmp:

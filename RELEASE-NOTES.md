@@ -2,6 +2,8 @@
 
 ## v0.8.0dev — [unreleased]
 
+- `review.py check` false positive: T8 no longer fails the line that copies `System.getenv('NXF_MODULES_TESTDATA_BASE') ?: '<default>'` from `tests/config/nf-test.config`. Tests that unpack an archive with `extract()` in `setup` need it, because `params` is null there. It failed 5 times on nf-core/modules#13909 and 3 times on #13908, and both reviewers overturned it by hand. Any other URL on that line still fails
+
 ## v0.7.0 — [2026/11/06]
 
 Rubric v7: scores are not comparable with rubric v5 or v6 (v6 was used on dev only).

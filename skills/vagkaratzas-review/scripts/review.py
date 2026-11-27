@@ -26,6 +26,8 @@ LABELS = {"process_single", "process_low", "process_medium", "process_high", "pr
 STATUSES = {"pass", "fail", "na"}
 STUB = re.compile(r"options\s+['\"]-stub")
 # main.nf.test, plus variants such as main.gpu.nf.test, and their snapshots
+# setup Groovy cannot read params, so extract() tests copy this expression from tests/config/nf-test.config
+TESTDATA_BASE = "System.getenv('NXF_MODULES_TESTDATA_BASE') ?: 'https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/'"
 TEST_FILE = re.compile(r"main(\.\w+)?\.nf\.test(\.snap)?|tags\.yml")
 
 
@@ -370,12 +372,15 @@ class Checker:
 
     def check_test_data(self):
         self.ok("T8")
+        config = self.root / "tests" / "config" / "nf-test.config"
+        m = config.is_file() and re.search(r"modules_testdata_base_path\s*=\s*(.+)", config.read_text())
+        base = m.group(1).strip() if m else TESTDATA_BASE
         for n, t in numbered(self.test_text):
             if re.search(r"\bprojectDir\b", t):
                 self.fail("T8", self.test, n, "`projectDir` path; use params.modules_testdata_base_path")
             if "pipelines_testdata_base_path" in t:
                 self.fail("T8", self.test, n, "pipeline test data; use the test-datasets modules branch")
-            if re.search(r"https?://", t) and not t.lstrip().startswith(("//", "*", "/*")):
+            if re.search(r"https?://", t.replace(base, "")) and not t.lstrip().startswith(("//", "*", "/*")):
                 self.fail("T8", self.test, n, "hardcoded URL; use params.modules_testdata_base_path")
         for m in re.finditer(r"file\(\s*params\.modules_testdata_base_path[^)]*\)", self.test_text):
             if "checkIfExists" not in m.group(0):
