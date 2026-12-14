@@ -265,7 +265,7 @@ class Checker:
         if missing > 0:
             self.fail("Y1", self.meta, 0, f"{missing} file entries without ontologies")
         block, ln = top_level_block(text, "tools")
-        tools = len(re.findall(r"^\s*-\s+[\w.+-]+:\s*$", block, re.M))
+        tools = len(list(re.finditer(r"""^\s*-\s+(["']?)[\w.+-]+\1:\s*$""", block, re.M)))
         if block.count("identifier:") < tools:
             self.fail("Y3", self.meta, ln, "a tool has no `identifier` (use \"\" when not on bio.tools)")
         if block.count("args_id:") < tools:
