@@ -225,6 +225,16 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(failing(results), {"C2", "T7"}, results)
         self.assertTrue(all("gpu" in str(path) for path, _, _ in results["C2"] + results["T7"]))
 
+    def test_y3_y4_count_quoted_tool_names(self):
+        bare = GOOD_META.replace('      identifier: ""\n', "").replace('      args_id: "$args"\n', "")
+        for name in ("foo", '"foo"', "'foo'", '"foo/bar"', '"foo bar"'):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                meta = bare.replace("  - foo:", f"  - {name}:")
+                comp = make_module(root, GOOD_MAIN, GOOD_TEST, ENV, meta, lock=True)
+                results = review.Checker(comp, root).run()
+            self.assertTrue({"Y3", "Y4"} <= failing(results), (name, results))
+
     def test_t8_ignores_urls_in_comments(self):
         for line, expected in (("// TODO see https://github.com/x", False), ('file("https://x/y.fa")', True),
                                ("def base = " + review.TESTDATA_BASE, False),
