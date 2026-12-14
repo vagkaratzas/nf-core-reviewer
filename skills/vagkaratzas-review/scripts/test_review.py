@@ -227,7 +227,7 @@ class CheckTest(unittest.TestCase):
 
     def test_y3_y4_count_quoted_tool_names(self):
         bare = GOOD_META.replace('      identifier: ""\n', "").replace('      args_id: "$args"\n', "")
-        for name in ("foo", '"foo"', "'foo'"):
+        for name in ("foo", '"foo"', "'foo'", '"foo/bar"', '"foo bar"'):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 meta = bare.replace("  - foo:", f"  - {name}:")
