@@ -1,6 +1,8 @@
 # Release Notes
 
-## v0.8.0dev — [unreleased]
+## v0.8.0 — [2026/12/14]
+
+The rubric stays at v7, but Y3, Y4 and T8 verdicts can differ from v0.7.0.
 
 - `review.py check` false negative: Y3 and Y4 now count tools whose name is quoted (`- "foo":`) or contains `/` or a space. Before, such a tool was not counted, so a missing `identifier` or `args_id` passed. Expect new Y3 and Y4 hits, so overall scores can drop (#4)
 - `review.py check` false positive: T8 no longer fails the line that copies `System.getenv('NXF_MODULES_TESTDATA_BASE') ?: '<default>'` from `tests/config/nf-test.config`. Tests that unpack an archive with `extract()` in `setup` need it, because `params` is null there. It failed 5 times on nf-core/modules#13909 and 3 times on #13908, and both reviewers overturned it by hand. Any other URL on that line still fails
