@@ -4,7 +4,7 @@
 
 Rubric v8: scores are not comparable with rubric v7.
 
-- New minor Y7: what a `meta.yml` description says about a file's content (columns, fields, units, coordinate basis) matches a real output of the tool. nf-core/modules#14558 scored 10.00/10 with a wrong BED column description (#6)
+- New minor Y7: what a `meta.yml` description says about a file's content (columns, fields, units, coordinate basis) matches a real output of the tool, or its source or documentation when there is none at hand. nf-core/modules#14558 scored 10.00/10 with a wrong BED column description (#6)
 
 ## v0.8.0 — [2026/12/14]
 
