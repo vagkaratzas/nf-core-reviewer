@@ -92,7 +92,7 @@ For a PR, G1 and G2 are read from its CI checks (`SKILL.md` step 2 says how). CI
 | Y4 | minor | script | Every tool has an `args_id` matching its `$args` variable. |
 | Y5 | minor | judgment | Descriptions are one short line. Optional inputs and outputs say "Optional". |
 | Y6 | minor | judgment | An input `pattern` covers every compression the tool reads: when it accepts gzipped input, both forms (`*.{fa,fa.gz}`) and the GZIP ontology. |
-| Y7 | minor | judgment | What a description says about a file's content (columns and their order, fields, units, coordinate basis) matches a real output of the tool, or its source or documentation when a real output cannot be had. A snapshot md5 is not evidence. |
+| Y7 | minor | judgment | What a description says about a file's content (columns and their order, fields, units, coordinate basis) matches a real output of the tool, or its source or documentation when a real output cannot be had. A snapshot md5 is not evidence. `na` when no description makes such a claim. |
 
 ## Subworkflows
 
