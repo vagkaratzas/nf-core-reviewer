@@ -2,6 +2,10 @@
 
 ## v0.9.0dev — [unreleased]
 
+Rubric v8: scores are not comparable with rubric v7.
+
+- New minor Y7: what a `meta.yml` description says about a file's content (columns, fields, units, coordinate basis) matches a real output of the tool. nf-core/modules#14558 scored 10.00/10 with a wrong BED column description (#6)
+
 ## v0.8.0 — [2026/12/14]
 
 The rubric stays at v7, but Y3, Y4 and T8 verdicts can differ from v0.7.0.
